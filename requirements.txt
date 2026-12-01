@@ -1,0 +1,6 @@
+# The packages this project uses directly (Python 3.14). Exact versions of everything,
+# including the packages these pull in, are in requirements-lock.txt.
+ollama==0.6.3        # talks to the local models (lessons 1 to 8)
+jupyter==1.1.1       # notebooks, and nbconvert for exporting lesson pages
+ipykernel==7.4.0     # runs notebooks in PyCharm
+nbconvert==7.17.2    # tools/export_lesson.py

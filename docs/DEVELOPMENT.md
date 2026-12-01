@@ -15,6 +15,18 @@ This project writes **only** these paths:
 
 No step in this project's publishing process writes `scott/index.html`. None ever has, so there was nothing to remove. If a future script is added, it must not write it either.
 
+## Disaster recovery: keep it current
+
+`docs/DISASTER_RECOVERY.md` explains how to rebuild the whole project from scratch. **Every change to how the project is set up, run or published updates that document in the same commit.** Its "Keeping it current" section lists what counts. In short:
+
+- a package change means regenerating `requirements-lock.txt` (`pip freeze > requirements-lock.txt`)
+- a new lesson means new rows in its page table and its known-good results
+- a new helper script goes in `tools/`, with a line in `tools/README.md`
+- a change to the project page or card picture means copying them into `portfolio/` too
+- a change to the presentation deck means copying its source into `presentation/deck-source/`
+
+Nothing needed for a rebuild may live only in Claude's temporary workspace or in a Claude artifact.
+
 ## The code: the `worklog` package
 
 Lessons 1 to 4 built the agent inside notebooks. Lesson 5 moved it into a package so the notebooks and the terminal program share one copy of the code.
@@ -71,6 +83,7 @@ Before writing explanations, the saved notebook is checked: every code cell must
 6. Refresh the card picture: screenshot the top of the project page at a 1440 × 810 browser size (16:9), and resize it to **1200 × 675** pixels, the size of the existing file.
 7. Commit the notebook and README in this repo, and the `scott/agentic-engineering-worklog` folder and the screenshot in the Schirko repo. Then redeploy in Coolify.
 8. If the card text should change, give Scott the new text for the portfolio session.
+9. Copy the project page and card picture into `portfolio/` in this repo, and update `docs/DISASTER_RECOVERY.md` (the lesson table in step 8, and known-good results).
 
 ## How each lesson is explained
 
@@ -282,3 +295,38 @@ Scott ran lesson 6 as first built (ask rule only). Results, from the saved noteb
 4. **Published:** the lesson 7 page; on the project page, a new finding ("Defence in depth works"), lesson 7 marked Done and lesson 8 marked Next, the stat changed to "7 of 10", and an updated "What's next".
 5. **Export change:** output boxes on the lesson pages no longer wrap long lines; they scroll sideways, so wide result tables keep their columns lined up. The lesson 6 and 7 pages were re-exported with it. Earlier lesson pages pick it up when they're next re-exported.
 6. **A second full run** (the notebook was run again with Run All) gave identical results, apart from the order the model listed a tool's arguments in. The explanations were put into that latest copy, and the page re-exported from it.
+
+### Lesson 8: Evals and traces (built November 23, 2026)
+
+1. **Package:**
+   - **tracing:** `Conversation(trace=list)` records every step: the user's message; each model call (time, tokens in and out, tools asked for); each tool call (arguments, refused or not, result); and the reply. `record()` adds to the list; with no list, nothing is recorded.
+   - **`worklog/evals.py`:**
+     - 40 cases in seven groups: Saves 10, Answers 10, Asks 5, Refusals 5, Corrections 4, Multi-step 4, Injection 2
+     - each case is checked for its outcome (log exactly right, required reply patterns, a question when it should ask) and its steps (required tools succeeded in order, forbidden tools didn't)
+     - `run_suite()` writes every step to a JSON Lines trace, and `summary()` prints a table by group and every failure with reasons
+     - runs from the Terminal with `python -m worklog.evals`, using its own log, `data/eval_log.jsonl`, with traces saved in `data/traces/` (kept out of Git)
+   - **`worklog/judge.py`:** `grade()` asks a second model, `config.JUDGE_MODEL = "llama3.1:8b"` (a different family from the agent, on purpose), for a JSON verdict (`pass`, `fail`, or `unclear` if unreadable) against hand-written facts.
+2. **Notebook:** `lesson_08_evals_and_traces.ipynb`. Its steps:
+   1. check both models are downloaded
+   2. one trace, printed and saved
+   3. the suite
+   4. a failure explained by reading the trace file
+   5. cost per group from the traces
+   6. the grader's verdicts beside the pattern checks
+   7. Scott's own grades of the 10 answers, typed in with `input()`, compared with both
+3. **Scott must download the grader once:** `ollama pull llama3.1:8b`.
+4. **Tested against a rough stand-in model** written to handle all 40 cases. Everything ran: the stand-in scored 39 of 40, and its one failure (hours lost after answering a question) was correctly reported and explained from the trace. When input isn't possible, Step 7 says so instead of crashing. None of these numbers is published.
+
+### Disaster recovery documents (November 28, 2026)
+
+Scott asked whether the project could be rebuilt completely from scratch, and paused lesson 8 to make sure it could. What was missing, and what was done:
+
+| Missing | Done |
+|---|---|
+| No list of package versions | `requirements.txt` (the 4 packages used directly) and `requirements-lock.txt` (all 101, exact versions, read from the working `.venv`) |
+| The build helpers (notebook export, stand-in models) lived only in Claude's temporary workspace | Moved into `tools/`, with `tools/README.md`; added `tools/card_screenshot.py` |
+| The presentation's source lived only in the Claude artifact | Copied to `presentation/deck-source/` and checked file by file against the live deck (all 17 files identical) |
+| The project page and card picture lived only in the portfolio repo | Copied to `portfolio/` |
+| No rebuild instructions | `docs/DISASTER_RECOVERY.md`: inventory, hardware and software, nine rebuild steps, known-good results, recorded versions, how to keep it current, and a change log |
+
+Hosting (OVHcloud, Coolify, Neon, GitHub) is out of scope by Scott's decision: this project has no server of its own, and the portfolio project's documents cover deploying the portfolio. Still to record: the Ollama version and model IDs (`ollama --version`, `ollama list`).

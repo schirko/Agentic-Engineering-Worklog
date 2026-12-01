@@ -1,0 +1,5 @@
+# Only needed for the helper scripts: card_screenshot.py (playwright, pillow) and
+# presentation/charts.py (matplotlib). After installing, also run:  playwright install chromium
+playwright
+pillow
+matplotlib

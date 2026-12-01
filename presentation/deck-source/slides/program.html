@@ -1,0 +1,27 @@
+<section id="program">
+<p class="kicker">Lesson 5 · A real job</p>
+<h2>A program I run every day: python -m worklog</h2>
+<div style="display:flex;flex-direction:row;gap:48px;align-items:flex-start;" class="in1">
+<div style="flex:1;">
+<table>
+<tr><th>Part</th><th>My agent</th><th>Claude Code</th></tr>
+<tr><td><b>Model</b></td><td>qwen3:8b, on my PC</td><td>A hosted Claude model</td></tr>
+<tr><td><b>Tools</b></td><td>Save, search, correct</td><td>Read, edit, run, search</td></tr>
+<tr><td><b>Harness</b></td><td>The worklog package, 389 lines</td><td>Claude Code itself</td></tr>
+<tr><td><b>Loop</b></td><td>Ask, run tools, repeat</td><td>Gather, act, verify</td></tr>
+</table>
+</div>
+<div class="term" style="flex:1;">
+<p class="step">&gt; python -m worklog --once "Spent 30 minutes on the Cornerpost Logic company site."</p>
+<p class="step">[step 1] add_entry(project='Cornerpost Logic', hours=0.5)</p>
+<p class="reply">Agent: The entry for Cornerpost Logic has been saved.</p>
+<p class="step">&gt; python -m worklog --once "How many hours have I logged today?"</p>
+<p class="step">[step 1] search_entries(date_from='2026-11-20', date_to='2026-11-20')</p>
+<p class="reply">Agent: Today, you have logged a total of 4 hours.</p>
+</div>
+</div>
+<p class="lede in2">Two separate runs share no memory. The second still got the right total, 4 hours, because it searched the log file the first one wrote.</p>
+<p class="source">Session from lesson 5's saved output. Claude Code's parts are as its documentation describes them.</p>
+<p class="pg">12</p>
+<aside>The last lesson turned the notebook code into a real program. The agent lives in a small Python package, 389 lines in all, that I start from the terminal. That package has a name in the field: it's a harness, everything built around the model to make it an agent. And it has the same four parts as professional tools like Claude Code: a model that reasons, tools that act, a harness around them, and a loop. Mine is tiny and theirs is large, but the design is the same, which is why building one by hand was worth it. On the right are two separate runs: the first saves half an hour; the second, with no memory of the first, still reports the right total, four hours, because it searched the log file. Saved data lasts between sessions; conversation memory doesn't.</aside>
+</section>

@@ -1,6 +1,6 @@
 # Roadmap: growing the project to cover all of agentic engineering
 
-**Status:** approved by Scott on November 22, 2026: lessons 6 to 10 in order; lesson 8 includes a second model as a grader; Scenario B is a Herd Planner feature. Lesson 6 is done; lesson 7 is built and waiting for its run.
+**Status:** approved by Scott on November 22, 2026: lessons 6 to 10 in order; lesson 8 includes a second model as a grader; Scenario B is a Herd Planner feature. Lessons 6 and 7 are done; lesson 8 is built and waiting for its run.
 
 ## Why the project is growing
 
@@ -50,12 +50,13 @@ Every new lesson keeps the same standard as lessons 1 to 5: the full explanation
 ### Lesson 8: Evals and traces
 
 - **What it builds:**
-  - **one test suite:** every test from lessons 2 to 7, grown to about 40 cases, run with one command
+  - **one test suite:** every test from lessons 2 to 7, grown to 40 cases, run with one command (`python -m worklog.evals`)
   - **trajectory checks:** were the right tools called, in the right order?
   - **a saved trace** of every run, as one line per step in a file: the message, tool calls, results, time and tokens
   - **a simple report:** pass rate, average time and tokens per case
   - **a second model as a grader (LLM-as-judge):** it grades reply quality where there's no single right answer, checked against Scott's own grades on a sample
 - **Covers:** evals, observability, cost and speed.
+- **Grader model:** `llama3.1:8b`, chosen from a different model family than the agent (qwen3:8b) so it doesn't share the agent's habits; Scott grades the same 10 answers to measure agreement.
 
 ## Part 3: Close the loop
 

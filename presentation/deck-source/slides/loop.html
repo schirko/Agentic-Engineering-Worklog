@@ -1,0 +1,25 @@
+<section id="loop" class="alt">
+<p class="kicker">Lesson 3 · The loop</p>
+<h2>Let it keep using tools until the job is done. That's an agent.</h2>
+<div style="display:flex;flex-direction:row;gap:48px;align-items:flex-start;" class="in1">
+<div class="card" style="flex:0.8;">
+<div class="rows" style="gap:18px;">
+<div class="row"><p class="n">1</p><p class="t" style="font-size:28px;">Send the messages and the tools to the model</p></div>
+<div class="row"><p class="n">2</p><p class="t" style="font-size:28px;">It asks for tools; my code runs them</p></div>
+<div class="row"><p class="n">3</p><p class="t" style="font-size:28px;">Send the results back</p></div>
+<div class="row"><p class="n">4</p><p class="t" style="font-size:28px;">Repeat until it answers, at most 6 steps</p></div>
+</div>
+</div>
+<div class="term" style="flex:1.2;">
+<p class="you">Log 1 hour on Herd Planner updating the calving chart, then tell me how many hours I've logged on Herd Planner today.</p>
+<p class="step">step 1: add_entry(project='Herd Planner', hours=1)</p>
+<p class="step">step 1: search_entries(project='Herd Planner', date_from='2026-11-16')</p>
+<p class="step">step 2: answered</p>
+<p class="reply">You have logged 2 hours on Herd Planner today.</p>
+</div>
+</div>
+<p class="lede in2"><b>6 of 6</b> on tools, answers and saved entries. It asked for both tools at once, save first and search second. Totals are added up in code, so the model only repeats a finished number.</p>
+<p class="source">From lesson 3's saved output. Tool arguments shortened; the full calls are in the notebook.</p>
+<p class="pg">8</p>
+<aside>Lesson three is where it becomes an agent. Instead of one request and one tool, my code runs a loop: ask the model, run whatever tools it asks for, send the results back, and repeat until it gives a final answer, with a limit of six rounds so it can't run forever. I added a search tool. Asked to log an hour and then report the day's total, it requested both tools in one round, in the right order. One design choice mattered a lot: the search tool adds up the hours itself, so the model never does arithmetic. It just repeats a total that code worked out. It scored six of six.</aside>
+</section>

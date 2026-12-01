@@ -1,0 +1,13 @@
+<section id="control" class="accent">
+<p class="kicker">Lesson 5 · The control test</p>
+<h2>Same six tests, run twice: with memory, and with it switched off.</h2>
+<div class="nums in1" style="margin-top:56px;">
+<div class="numcol"><p class="big">6 of 6</p><p class="body">passed with memory</p></div>
+<div class="numcol"><p class="big">2 of 6</p><p class="body">passed with memory switched off</p></div>
+<div class="numcol"><p class="big">4</p><p class="body">tests that really depend on memory</p></div>
+</div>
+<p class="lede in2" style="margin-top:40px;">Lesson 4 also scored 6 of 6, but most of its tests would have passed without memory. A control is what shows what a score really measures.</p>
+<p class="source">From lesson 5's saved output: each test run with max_turns=5, then max_turns=0.</p>
+<p class="pg">10</p>
+<aside>This is the key result. Lesson four scored six out of six, but when I looked closely, most of those tests could pass without memory. So in lesson five I added a control, the same idea as a control group: run the same six tests twice, once with memory and once with it switched off. With memory, six of six. Without it, two of six. So four tests genuinely depend on memory, and the other two are handled by the tools and the log file. The score is the same as lesson four, but now I know what it means. That's the habit I want to keep: when you add a feature, check the test would notice if the feature were gone.</aside>
+</section>

@@ -140,13 +140,13 @@ Deciding which actions the agent may take alone and which need a person: approva
 - **LLM-as-judge**: a second model grades answers where there's no single right one, checked against human grades.
 - **Regression tests**: rerunning everything after each change, so a fix doesn't break something else.
 
-**In this project:** known-answer tests in every lesson (6 of 6 in lessons 2 to 5), and a control in lesson 5 (6 of 6 with memory, 2 of 6 without). ✓ **Gap:** six tests per lesson is small; no trajectory checks, no judge, and no single test suite that reruns everything (planned: lesson 8).
+**In this project:** known-answer tests in every lesson, with controls from lesson 5 on. Lesson 8 gathers them into one suite of 40 cases (`python -m worklog.evals`), checks the steps taken as well as the outcome (trajectory checks), and adds a second model as a grader (llama3.1:8b), compared against Scott's own grades.
 
 ### 9. Observability: seeing what it did
 
 A **trace** is a record of every step an agent took: what it was sent, which tools it called, what came back, how long it took and how many tokens it used. Without traces, a wrong answer can't be explained.
 
-**In this project:** the `[step N]` lines and token counts. **Gap:** nothing is saved, so a past run can't be reviewed (planned: lesson 8).
+**In this project:** since lesson 8, `Conversation(trace=...)` records every message, model call (time and tokens), tool call and reply, and the test suite saves a trace of every case in `data/traces/`. Lesson 8 explains a failure by reading its trace.
 
 ### 10. Cost and speed
 
@@ -208,8 +208,8 @@ The practices above are about building an agent. These are about using a coding 
 | Memory and state | ✓ | |
 | Guardrails and permissions | Lessons 6 and 7 | |
 | Human in the loop | Lessons 6 and 7 | |
-| Evals | Partly | Lesson 8 |
-| Observability | Partly | Lesson 8 |
+| Evals | Lesson 8 | |
+| Observability | Lesson 8 | |
 | Cost and speed | ✓ | |
 | Security | Lesson 7 | |
 | Engineering *with* a coding agent | In `DEVELOPMENT.md` | Scenario B (case study) |

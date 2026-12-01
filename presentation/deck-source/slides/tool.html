@@ -1,0 +1,22 @@
+<section id="tool">
+<p class="kicker">Lesson 2 · One tool</p>
+<h2>The model asks for a tool. My code runs it.</h2>
+<div class="flow in1" style="margin-top:20px;">
+<div class="box"><p><b>The sentence</b></p><p class="small">“Fixed the alert email bug…”</p></div>
+<x-shape kind="arrow-right" style="background:#2E6A4C;width:44px;height:28px;"></x-shape>
+<div class="box"><p><b>The model</b></p><p class="small">asks for add_entry, with the project and hours</p></div>
+<x-shape kind="arrow-right" style="background:#2E6A4C;width:44px;height:28px;"></x-shape>
+<div class="box hi"><p><b>My code</b></p><p class="small">checks the name and runs the function</p></div>
+<x-shape kind="arrow-right" style="background:#2E6A4C;width:44px;height:28px;"></x-shape>
+<div class="box"><p><b>The log file</b></p><p class="small">one new line</p></div>
+<x-shape kind="arrow-right" style="background:#2E6A4C;width:44px;height:28px;"></x-shape>
+<div class="box"><p><b>The reply</b></p><p class="small">the result goes back to the model</p></div>
+</div>
+<div class="nums in2" style="margin-top:40px;">
+<div class="numcol"><p class="big">6 of 6</p><p class="body">test sentences with the right tool decision, the right project and the right hours</p></div>
+<div class="numcol"><p class="big">9 → 9</p><p class="body">entries in the log before and after the model's request: only my code changes the file</p></div>
+</div>
+<p class="source">From lesson 2's saved output. The model is also given the list of real project names.</p>
+<p class="pg">7</p>
+<aside>Lesson two fixes both problems. I wrote an ordinary Python function that saves an entry, and described it to the model. Now the model doesn't pretend to save anything. It asks for the tool by name, with the project, description and hours, and my code decides whether to run it. I counted the entries: nine before the model's request, nine after. The file only changed when my code ran the function. I also gave it the list of my real project names, and it picked the right one in all six test sentences, with the right hours, and correctly called no tool for questions that weren't about work.</aside>
+</section>

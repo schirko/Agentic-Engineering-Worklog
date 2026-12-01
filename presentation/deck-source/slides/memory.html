@@ -1,0 +1,14 @@
+<section id="memory" class="alt">
+<p class="kicker">Lesson 4 · Memory</p>
+<h2>Memory works, and every turn costs more to read.</h2>
+<div style="display:flex;flex-direction:row;gap:56px;align-items:center;flex:1;" class="in1">
+<img src="/_blob/1f3425fbbeb220a6ff32e824ab860492" alt="Line chart of the tokens the model read at the start of each of five turns: 573, 652, 741, 772 and 931." style="width:1000px;height:540px;object-fit:contain;flex:none;">
+<div style="flex:1;display:flex;flex-direction:column;gap:40px;">
+<div><p class="big">+62%</p><p class="body">more to read by turn 5 than turn 1, because every earlier turn is sent again</p></div>
+<div class="card hi" style="gap:12px;"><p class="tag">A surprise</p><p class="body">“Actually, make that two hours” worked with no memory at all: the correction tool reads the last entry from the log file.</p></div>
+</div>
+</div>
+<p class="source">Tokens the model read at the start of each turn of one conversation. From lesson 4's saved output.</p>
+<p class="pg">9</p>
+<aside>Lesson four added conversation memory: each request carries the recent conversation with it, so "actually, make that two hours" can be understood. It works, and it has a cost you can measure. The first turn was 573 tokens, mostly my instructions and the tool descriptions. By the fifth turn the model was reading 931, sixty-two percent more, because every earlier turn is sent again. That's why the agent only keeps the last five turns. And a surprise: the correction worked even with memory switched off, because the correction tool finds the last entry in the log file. Saved data did memory's job. Hold on to that, because it comes back.</aside>
+</section>

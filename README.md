@@ -46,6 +46,7 @@ The `worklog` package is a small **harness**, the same design as professional co
 | 5. A real job | The agent moved into the `worklog` package and run as a terminal program; tests run with memory on and off | Done: 6 of 6 with memory, 2 of 6 without (4 tests really need memory) |
 | 6. Ask, don't guess | Context engineering: what the model sees. An instruction to ask instead of guessing, then a check in code that refuses to save under a project the user never named | Done: the instruction was ignored (0 questions in 27 runs); with the check, 9 of 9 and 0 wrong saves |
 | 7. Guardrails, approval and security | Checks in code (known projects, sensible hours), your "yes" before any change, and a prompt-injection test, with controls | Done: harmful results 4 of 8 with no checks, 0 with all checks; the model ignored the injection |
+| 8. Evals and traces | One suite of 40 cases (`python -m worklog.evals`) checking outcomes and steps, a saved trace of every step, and a second model as a grader, checked against my own grades | Built, waiting for its run |
 
 ## Setup
 
@@ -73,11 +74,26 @@ Type what you worked on ("Spent 2 hours on Herd Planner fixing the calving chart
 
 To add your own project names, edit `KNOWN_PROJECTS` in `worklog/config.py`.
 
+Before the agent changes a saved entry, it shows the change and asks "Make this change? (yes/no)". Projects not in `KNOWN_PROJECTS` are refused, so add new ones there first.
+
+To run the full test suite (40 cases, about 10 minutes):
+
+```powershell
+python -m worklog.evals
+```
+
+It uses its own test log, never the real one, and saves a trace of every step in `data/traces/`.
+
 ## Layout
 
-- `worklog/`: the agent as a package: `config.py` (settings), `tools.py` (save, search and correct), `agent.py` (the loop and the memory) and `__main__.py` (the terminal program)
+- `worklog/`: the agent as a package: `config.py` (settings), `tools.py` (save, search and correct), `agent.py` (the loop, memory, checks and tracing), `__main__.py` (the terminal program), `evals.py` (the test suite) and `judge.py` (the grader model)
+- `tools/`: helper scripts for exporting lesson pages, the card picture and testing with a stand-in model (see `tools/README.md`)
+- `portfolio/`: a copy of the project's portfolio page and card picture, for recovery
+- `presentation/deck-source/`: a copy of the presentation deck's source files, for recovery
+- `requirements.txt`, `requirements-lock.txt`: the Python packages, with exact versions
 - `notebooks/`: one notebook per lesson, saved with its real output. Each step explains what we're looking for, the code line by line, how to read the result and what it means, and each lesson ends with a list of the terms it uses
 - `docs/DEVELOPMENT.md`: how the project is built, tested and published, including which portfolio files it may write, and a step-by-step build record for every lesson
+- `docs/DISASTER_RECOVERY.md`: how to rebuild the whole project from scratch, kept current with every change
 - `docs/AGENTIC_ENGINEERING_MAP.md`: every part of agentic engineering, and where this project covers it
 - `docs/ROADMAP.md`: how the project grows to cover the rest, including real-life use
 - `docs/PRESENTATION_PLAN.md`: the plan for the project's presentation, and the final slide list as built

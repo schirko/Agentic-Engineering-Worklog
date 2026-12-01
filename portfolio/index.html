@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agentic Engineering Worklog</title>
+<meta name="description" content="Learning to build an AI agent from scratch in Python, with a free model running on my own PC. Lesson notebooks, test scores and what each lesson showed.">
+<link rel="stylesheet" href="/scott/backbar.css">
+<link rel="icon" href="/scott/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="16x16" href="/scott/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/scott/favicon-32.png">
+<link rel="apple-touch-icon" href="/scott/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f5f1; --surface: #ffffff; --ink: #1c211e; --muted: #4a524d; --line: #e2e0d8;
+  --accent: #2E6A4C; --warm: #B26B16;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151a17; --surface: #1d2420; --ink: #eceae4; --muted: #b0b8b2; --line: #34403a; --accent: #6fc79a; --warm: #e0a85a; }
+  body .btn.primary { color: #151a17; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Inter, system-ui, sans-serif; }
+a { color: var(--accent); }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+header { padding: 56px 0 28px; }
+.kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.badge { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: var(--warm); color: #fff; letter-spacing: .04em; }
+h1, h2 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; }
+h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.08; margin: 10px 0 18px; }
+h2 { font-size: 28px; margin: 56px 0 12px; }
+.lede { font-size: 19px; color: var(--muted); max-width: 740px; margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.btn { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line);
+       background: var(--surface); color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 32px 0 8px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; }
+.stat .v { font-family: "Space Grotesk", Inter, sans-serif; font-size: 38px; font-weight: 700; line-height: 1; color: var(--accent); }
+.stat .v.warm { color: var(--warm); }
+.stat .l { color: var(--muted); font-size: 14.5px; margin-top: 8px; line-height: 1.4; }
+.example { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 20px 0;
+           font: 14.5px/1.6 ui-monospace, Consolas, monospace; overflow-x: auto; }
+.example .you { color: var(--ink); font-weight: 600; }
+.example .tool { color: var(--warm); }
+.example .model { color: var(--accent); }
+.findings { padding-left: 0; list-style: none; margin: 0; }
+.findings li { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+               border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+.findings b { display: block; margin-bottom: 2px; }
+.lessons { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.lessons li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.lessons .top { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.lessons .num { color: var(--accent); font-weight: 700; min-width: 24px; }
+.lessons .t { font-weight: 600; }
+.lessons a.t { color: var(--ink); text-decoration: none; }
+.lessons a.t:hover { color: var(--accent); text-decoration: underline; }
+.lessons .st { margin-left: auto; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.lessons .st.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lessons .st.next { border-color: var(--warm); color: var(--warm); }
+.lessons .blurb { display: block; color: var(--muted); font-size: 15px; margin-left: 36px; }
+.ladder { counter-reset: s; list-style: none; padding: 0; }
+.ladder li { counter-increment: s; position: relative; padding: 0 0 14px 44px; }
+.ladder li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+                     background: var(--accent); color: #fff; font-weight: 600; font-size: 14px; display: grid; place-items: center; }
+.note { color: var(--muted); font-size: 15.5px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+.compare > div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.compare h3 { font-family: "Space Grotesk", Inter, sans-serif; font-size: 19px; margin: 0 0 6px; }
+.compare .tag { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.compare .ae { border-top: 4px solid var(--accent); }
+.compare .vc { border-top: 4px solid var(--warm); }
+.loop { font-weight: 600; color: var(--accent); }
+@media (max-width: 560px) { .compare { grid-template-columns: 1fr; } }
+footer { margin: 64px 0 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
+@media (max-width: 560px) { body { font-size: 16px; } .stat .v { font-size: 32px; } .lessons .blurb { margin-left: 0; } .lessons .st { margin-left: 0; } }
+.deck { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 24px; align-items: start;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.deck-thumb { position: relative; display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.deck-thumb img { width: 100%; height: auto; display: block; }
+.deck-thumb span { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.65); color: #fff;
+                   font-size: 12.5px; padding: 2px 9px; border-radius: 999px; }
+.dls { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 16px; }
+.dl { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 10px; text-decoration: none; color: var(--ink); background: var(--bg); }
+.dl:hover { border-color: var(--accent); }
+.dl .ext { flex: none; width: 46px; height: 46px; border-radius: 8px; display: grid; place-items: center;
+           background: var(--accent); color: var(--bg); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.dl b { display: block; font-size: 15px; } .dl small { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; }
+@media (max-width: 700px) { .deck { grid-template-columns: 1fr; } }
+.stages { width: 100%; border-collapse: collapse; margin: 16px 0 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 15.5px; }
+.stages th { text-align: left; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.stages td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.45; }
+.stages tr:last-child td { border-bottom: none; }
+.stages td:first-child { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; white-space: nowrap; color: var(--accent); }
+.stages .todo { color: var(--warm); font-weight: 600; }
+@media (max-width: 640px) { .stages td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="sx-backbar">
+  <a class="sx-back" href="/scott/">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+    Portfolio
+  </a>
+  <span class="sx-crumb">Agentic Engineering Worklog</span>
+  <span class="sx-links"><a href="/scott/agentic-engineering-worklog/#lessons">Lessons</a></span>
+</div>
+<div class="wrap">
+
+<header>
+  <div class="kicker">AI agent built from scratch in Python <span class="badge">In progress</span></div>
+  <h1>Agentic Engineering Worklog</h1>
+  <p class="lede">A lesson-by-lesson record of learning to build an AI agent with no framework, using a free model
+  that runs on my own PC. The agent turns plain-English notes like "fixed the alert email bug in Cornerpost Watch,
+  about 2 hours" into saved records, and answers questions about them, such as "how many hours have I logged on
+  Herd Planner today?" Every lesson is scored on a test set,
+  so progress is measured, not assumed.</p>
+  <div class="links">
+    <a class="btn primary" href="#lessons">Read the lessons</a>
+    <a class="btn" href="#what-is">What is agentic engineering?</a>
+    <a class="btn" href="#stages">From code to loops</a>
+    <a class="btn" href="#findings">What I found</a>
+    <a class="btn" href="#presentation">The presentation</a>
+    <a class="btn" href="#ladder">When to use an agent</a>
+    <a class="btn" href="https://github.com/schirko/Agentic-Engineering-Worklog">View code on GitHub</a>
+  </div>
+</header>
+
+<section class="stats" aria-label="Headline numbers">
+  <div class="stat"><div class="v">6 vs 2</div><div class="l">Lesson 5 test conversations passed with memory on, and with it switched off. The 4-test gap is what memory really does</div></div>
+  <div class="stat"><div class="v">17.5</div><div class="l">Tokens per second from an 8-billion-parameter model on two GTX 1060 6 GB cards</div></div>
+  <div class="stat"><div class="v">$0</div><div class="l">Per call. The model runs locally through Ollama, with no paid API key</div></div>
+  <div class="stat"><div class="v warm">7 of 10</div><div class="l">Lessons done. Part 1 built the agent; Part 2, making it trustworthy, is under way</div></div>
+</section>
+
+<div class="example" aria-label="A real exchange from lesson 3">
+<span class="you">You:</span>   Log 1 hour on Herd Planner updating the calving chart, then tell me how many hours I've logged on Herd Planner today.<br>
+<span class="tool">[step 1]</span> add_entry(project='Herd Planner', description='Updating the calving chart', hours=1)<br>
+<span class="tool">[step 1]</span> search_entries(project='Herd Planner', date_from='2026-11-16', date_to='2026-11-16')<br>
+<span class="model">Model:</span> You have logged 2 hours on Herd Planner today.<br><br>
+<span class="you">You:</span>   How many days are in a leap year?<br>
+<span class="model">Model:</span> A leap year has 366 days.
+</div>
+<p class="note">A real exchange from lesson 3, copied from the notebook output. The model chose two tools for the first
+request, in the right order, and none for the second. It never runs a tool itself: it asks, and my code runs it and
+sends back the result.</p>
+
+<h2 id="what-is">What is agentic engineering?</h2>
+<p>Agentic engineering is building software with AI agents doing much of the hands-on work, while a person stays in
+charge of what gets built and whether it's right. The agent writes code, runs it, and fixes its own errors in a loop.
+The person decides what to build, sets the limits, checks the results, and decides what ships.</p>
+<div class="compare">
+  <div class="vc"><span class="tag">The loose version</span><h3>Vibe coding</h3>
+  You describe what you want, the AI writes it, and if it seems to work you move on without reading the code closely.
+  Fast, and fine for quick experiments, but not for anything you need to trust.</div>
+  <div class="ae"><span class="tag">The disciplined version</span><h3>Agentic engineering</h3>
+  The same AI help, plus checks. You write down what it should do first, review the plan, build in small steps, and
+  prove it works with tests before you trust it. The question is "what proves it's right?", not "does it look right?"</div>
+</div>
+<p>The work runs in a four-step loop: <span class="loop">Specify, Plan, Implement, Verify</span>. The person owns the
+first and last steps; the agent does most of the middle.</p>
+<p>The phrase covers two things, and this project does both:</p>
+<ol>
+  <li><b>Engineering with agents:</b> using an AI coding agent to build software under that discipline.</li>
+  <li><b>Engineering agents:</b> building an agent itself, meaning the model, its tools and its loop, and then
+  measuring whether it behaves. The lessons below do this, scoring the agent on a test set instead of trusting that it
+  looks right.</li>
+</ol>
+
+<h2 id="stages">From writing code to loops</h2>
+<p>AI-assisted software has moved through five stages. Each one moves the developer's effort one level further from
+typing code, and each contains the one before it: a loop runs a harness, a harness runs an agent, an agent is driven by
+prompts, and its tools are ordinary code. The newest stage, <b>loops</b>, got its name in June 2026.</p>
+<table class="stages">
+  <tr><th>Stage</th><th>What the developer does</th><th>Where it is in this project</th></tr>
+  <tr><td>1. Writing code</td><td>Types every line</td><td>The tools: saving, searching and correcting entries, with totals added up in code</td></tr>
+  <tr><td>2. Prompting</td><td>Asks a model for an answer, one request at a time</td><td>Lesson 1: one model call, and the instructions</td></tr>
+  <tr><td>3. Agents</td><td>Gives the model tools and lets it take several steps toward a goal</td><td>Lesson 2 (one tool) and lesson 3 (the loop)</td></tr>
+  <tr><td>4. Harness</td><td>Builds everything around the model: instructions, tools, the loop, memory and limits</td><td>Lessons 4 and 5: the <code>worklog</code> package is a harness around the model</td></tr>
+  <tr><td>5. Loops</td><td>Designs a system that prompts, checks and reruns the agent toward a goal, without writing each prompt</td><td><span class="todo">Next:</span> lessons 9 and 10</td></tr>
+</table>
+<p>Running through every stage are the practices that make an agent trustworthy: context, tool design, memory,
+guardrails, human approval, evals, tracing, cost and security. The <a href="https://github.com/schirko/Agentic-Engineering-Worklog/blob/master/docs/AGENTIC_ENGINEERING_MAP.md">map of
+agentic engineering</a> explains each one and where this project covers it, and the
+<a href="https://github.com/schirko/Agentic-Engineering-Worklog/blob/master/docs/ROADMAP.md">roadmap</a> shows how the project grows to cover the rest, ending with real-life use.</p>
+
+<p><b>The same shape as the professional tools.</b> Every agent is a model that reasons, tools that act, and a
+harness around them. <a href="https://code.claude.com/docs/en/how-claude-code-works">Claude Code's documentation</a> describes Claude Code in exactly those terms, so
+the small agent built here lines up with it part for part:</p>
+<table class="stages">
+  <tr><th>Part</th><th>The work log agent</th><th>Claude Code</th></tr>
+  <tr><td>Model</td><td>qwen3:8b, running on my PC</td><td>A Claude model, hosted by Anthropic</td></tr>
+  <tr><td>Tools</td><td>Save, search and correct log entries</td><td>Read and edit files, run commands, search the web</td></tr>
+  <tr><td>Harness</td><td>The <code>worklog</code> package: instructions, tools, the loop, memory, limits</td><td>Claude Code itself</td></tr>
+  <tr><td>Loop</td><td>Ask the model, run its tools, send results back, at most 6 steps</td><td>Gather context, take action, verify results, repeat</td></tr>
+</table>
+<p>The difference is scale, not design. Building the small one by hand is what makes the large ones understandable.</p>
+
+<h2 id="findings">What I found</h2>
+<ul class="findings">
+<li><b>An instruction is a request, not a guarantee.</b> In lesson 6 I told the model to ask which project when it wasn't
+clear. It never asked once in 27 test runs, and it gave the same result on two separate days. A dozen lines of Python
+that refuse to save a project I never named took wrong saves from 4 to 0, and the model asked every time a save was
+refused. Rules that matter go in code.</li>
+<li><b>Defence in depth works, and each layer earns its place.</b> In lesson 7, eight conversations tried to get bad data
+into the log. With no checks, 4 got through: an unknown project, 30 hours, minus 2 hours, and a change I'd said no to.
+With guardrails on values and my approval before any change, none did. A hidden instruction planted in a log entry
+was ignored by the model, and with the data labelled it even warned me about it; the checks are there for the one
+that isn't.</li>
+      <li><b>A control shows what a test really measures.</b> Lesson 5 ran each test conversation twice, with memory on and
+        with it switched off. With memory the agent passed 6 of 6; without it, 2 of 6. So 4 tests really depend on memory, and
+        the other 2 are handled by the tools and the log file alone. The same score of 6 of 6 in lesson 4 proved much less.</li>
+      <li><b>Without the information it needs, it guesses instead of asking.</b> With memory switched off, "Spent 2 hours on
+        the company site" was saved under Agentic Engineering Worklog instead of Cornerpost Logic, with no warning. Memory fixes
+        this case; telling the agent to ask when the project isn't clear would be a good next improvement.</li>
+  <li><b>Saved data can do the job of memory.</b> Lesson 4 expected an agent with no conversation memory to fail on
+  "Actually, make that two hours". It didn't: the correction tool found the last entry by reading the log file, so it
+  never needed the earlier message. Conversation memory was only essential for questions about the conversation itself,
+  such as "What project was that for?". Keeping important state in saved data is more reliable than relying on the
+  model to remember it.</li>
+  <li><b>A passing test can pass for the wrong reason.</b> Lesson 4 scored 6 of 6, but a closer look showed only one of
+  its six conversations clearly needed memory. A test meant to show that a vague "my main project" needs memory passed
+  even with memory switched off, because the model guessed right. Lesson 5 found why: with no memory, the model picks
+        Cornerpost Watch, the first name in its project list, and that test's main project was Cornerpost Watch. With Herd
+        Planner as the main project, the test failed without memory, as a real test of memory should.</li>
+  <li><b>Memory has a measurable cost.</b> Over five turns, what the model read grew from 573 to 931 tokens, about 60%
+  more, because every earlier turn is re-read on every call. The first 573 tokens were the instructions and tool
+  descriptions alone.</li>
+  <li><b>It plans ahead when it can.</b> Asked to log an hour and then report the day's total, the model requested
+  both tools at once, save first and search second, instead of one at a time. Because my code runs requests in the
+  order given, the total was right. So this request didn't actually need the loop. The loop matters when the next
+  step depends on what the last one returned, such as "if I've logged less than 5 hours today, log one more".</li>
+  <li><b>Hand it exact work, not arithmetic.</b> The search tool adds up the hours in code, so the model only repeats
+  a finished total. On the test set it reported 2.5 and 3 hours correctly, and saved "30 minutes" as 0.5 hours.</li>
+  <li><b>A model only knows what you send it.</b> Asked "what was I working on?" in a second call, it had forgotten the first.
+  Sending the earlier messages along fixed it. The message list is the model's only memory, and my code controls it.</li>
+  <li><b>Without context, it guesses.</b> Asked "What is a token?", it answered about cryptocurrency, since nothing in the
+  conversation said we meant AI.</li>
+  <li><b>It invents what it doesn't know.</b> In lesson 1 it filed "cleaning the meat price data" under a project called
+  "Meat Price Data", a name it made up. Lesson 2 gives it the list of real project names, and it then picked the right
+  project 6 times out of 6.</li>
+  <li><b>Looking like a record isn't a record.</b> In lesson 1 the model replied "LOGGED: Cornerpost Watch | Fixed the alert
+  email bug", but nothing was saved. Lesson 2 gives it a real tool. The log held 9 entries before and after the model's
+  request, and only changed when my code ran the tool.</li>
+  <li><b>It left blanks blank.</b> When a sentence gave no time, the model left hours empty instead of guessing, in every
+  test case.</li>
+</ul>
+<p class="note"><b>Limits.</b> Six test requests per lesson is a small set, and it will grow with each lesson. Lesson 5's tests include a control, run with memory on and off, so they show what memory itself does. This is an 8B model
+running locally, so it is slower and less capable than large hosted models. The agent runs on my PC, so this page shows
+recorded results rather than a live demo.</p>
+
+<h2 id="presentation">The story, as a presentation</h2>
+<div class="deck">
+  <a class="deck-thumb" href="presentation/agentic-engineering-worklog-story.html"><img src="presentation/cover.png" alt="Cover slide: Can I build an AI agent from scratch, and prove it works?"><span>15 slides</span></a>
+  <div>
+    <p class="note" style="margin-top:0">The whole project told as a 15-slide story, with speaker notes: the question, each lesson's
+    finding, the control test that showed what a perfect score really measured, the program I use every day, what I learned and
+    what's next. The same numbers as the notebooks.</p>
+    <a class="btn primary" href="presentation/agentic-engineering-worklog-story.html" target="_blank" rel="noopener">View the presentation</a>
+    <div class="dls">
+<a class="dl" href="presentation/agentic-engineering-worklog-story.pdf" download><span class="ext">PDF</span><span><b>PDF</b><small>For reading or printing · 3.9&nbsp;MB</small></span></a>
+<a class="dl" href="presentation/agentic-engineering-worklog-story.pptx" download><span class="ext">PPTX</span><span><b>PowerPoint</b><small>Editable, with speaker notes · 0.4&nbsp;MB</small></span></a>
+<a class="dl" href="presentation/agentic-engineering-worklog-story.html" download><span class="ext">HTML</span><span><b>Web page</b><small>One file, works offline · 1.3&nbsp;MB</small></span></a>
+<a class="dl" href="presentation/agentic-engineering-worklog-story-slides.zip" download><span class="ext">ZIP</span><span><b>Slide images</b><small>Every slide as a PNG, zipped · 2.7&nbsp;MB</small></span></a>
+    </div>
+  </div>
+</div>
+
+<h2 id="lessons">The lessons</h2>
+<p class="note">Each lesson is a notebook: code, then its real output, then a plain-language explanation of what we
+were looking for, how the code works line by line, how to read the result, and what it means. Each ends with a list of
+the terms it uses.</p>
+<ul class="lessons">
+  <li><div class="top"><span class="num">1</span><a class="t" href="lessons/lesson-01.html">One model call</a><span class="st done">Done</span></div>
+  <span class="blurb">Send a message from Python, get text back, and measure speed and memory use. Shows that the model
+  keeps nothing between calls.</span></li>
+  <li><div class="top"><span class="num">2</span><a class="t" href="lessons/lesson-02.html">One tool</a><span class="st done">Done</span></div>
+  <span class="blurb">Write a Python function, describe it to the model, and let the model ask for it. Scored 6 of 6 on
+  the test set.</span></li>
+  <li><div class="top"><span class="num">3</span><a class="t" href="lessons/lesson-03.html">The loop</a><span class="st done">Done</span></div>
+  <span class="blurb">Add a search tool and let the model keep calling tools until the job is done. This is the point
+  where it becomes an agent. Scored 6 of 6 on tools, answers and saved entries.</span></li>
+  <li><div class="top"><span class="num">4</span><a class="t" href="lessons/lesson-04.html">Memory</a><span class="st done">Done</span></div>
+  <span class="blurb">Keep the conversation between requests, and add a tool for correcting the last entry. Scored
+  6 of 6, and showed that the log file often does the job memory was expected to do.</span></li>
+  <li><div class="top"><span class="num">5</span><a class="t" href="lessons/lesson-05.html">A real job</a><span class="st done">Done</span></div>
+        <span class="blurb">Move the agent into a Python package and run it as a program from the terminal, logging to my
+        real work log. Tests ran with memory on and off: 6 of 6 with it, 2 of 6 without.</span></li>
+  <li><div class="top"><span class="num">6</span><a class="t" href="lessons/lesson-06.html">Ask, don't guess</a><span class="st done">Done</span></div>
+        <span class="blurb">Context engineering: exactly what the model sees. An instruction to ask instead of guessing was
+        ignored (0 questions in 27 runs); a check in code fixed it: 9 of 9 and no wrong saves.</span></li>
+  <li><div class="top"><span class="num">7</span><a class="t" href="lessons/lesson-07.html">Guardrails, approval and security</a><span class="st done">Done</span></div>
+        <span class="blurb">Checks in code on projects and hours, my "yes" before any change, and a prompt-injection test.
+        Harmful results fell from 4 of 8 with no checks to 0 with all of them.</span></li>
+  <li><div class="top"><span class="num">8</span><span class="t">Evals and traces</span><span class="st next">Next</span></div>
+        <span class="blurb">One test suite of about 40 cases, checks on the steps taken, a saved trace of every run, and a
+        second model as a grader.</span></li>
+</ul>
+
+<h2 id="ladder">When to use an agent</h2>
+<p>Most of what gets called an "AI agent" doesn't need to be one. I start at the bottom of this ladder and move up only when the
+problem forces it:</p>
+<ol class="ladder">
+  <li><b>Plain code.</b> The rules can be written down. "Flag animals whose withdrawal date is after today" is a date comparison.</li>
+  <li><b>One model call inside plain code.</b> The steps are fixed, but one step needs language or judgment. Turning "gave
+  tag 214 her booster today" into a record is one call, and code does the rest. Lesson 2 is here.</li>
+  <li><b>An agent.</b> The next step depends on what the last one found, so the steps can't be written in advance.
+  Lesson 3 is here.</li>
+</ol>
+<p class="note">Agents are slower, less predictable and harder to test, and an early mistake carries through every later step.
+So each one needs limits on what it may do, and a set of test questions with known answers.</p>
+
+<h2>What's next</h2>
+<p>Part 1 (lessons 1 to 5) built the agent, and the presentation above tells that story. Part 2 makes it trustworthy:
+lessons 6 and 7 are done, and lesson 8 adds a larger test suite, saved traces and a second model as a grader. Part 3
+closes the loop, and Part 4 puts it to real use. After that, the same pattern goes into two of my sites: entering herd records in plain language for <a href="https://cornerpostlogic.com">Cornerpost Logic</a>, and
+answering questions about land changes for Cornerpost Watch.</p>
+
+<footer>
+  <a href="/scott/">Scott Schirkofsky</a> · Page updated November 23, 2026
+</footer>
+
+</div>
+</body>
+</html>
