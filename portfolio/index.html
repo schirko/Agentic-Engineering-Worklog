@@ -33,6 +33,10 @@ header { padding: 56px 0 28px; }
 h1, h2 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; }
 h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.08; margin: 10px 0 18px; }
 h2 { font-size: 28px; margin: 56px 0 12px; }
+.plan { display: inline-block; margin: 0 0 18px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--surface); font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; }
+.plan:hover { border-color: var(--accent); }
+.plan b { color: var(--accent); margin-right: 6px; }
 .lede { font-size: 19px; color: var(--muted); max-width: 740px; margin: 0; }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .btn { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line);
@@ -108,20 +112,21 @@ footer { margin: 64px 0 40px; padding-top: 20px; border-top: 1px solid var(--lin
     Portfolio
   </a>
   <span class="sx-crumb">Agentic Engineering Worklog</span>
-  <span class="sx-links"><a href="/scott/agentic-engineering-worklog/#lessons">Lessons</a></span>
+  <span class="sx-links"><a href="/scott/agentic-engineering-worklog/lessons/">Lessons</a><a href="/scott/agentic-engineering-worklog/milestones/">Milestones</a></span>
 </div>
 <div class="wrap">
 
 <header>
   <div class="kicker">AI agent built from scratch in Python <span class="badge">In progress</span></div>
   <h1>Agentic Engineering Worklog</h1>
+  <a class="plan" href="/scott/agentic-engineering-worklog/milestones/"><b>Plan</b><!-- milestone-line -->8 of 14 milestones done · Next: Lesson 8: Evals and traces<!-- /milestone-line --></a>
   <p class="lede">A lesson-by-lesson record of learning to build an AI agent with no framework, using a free model
   that runs on my own PC. The agent turns plain-English notes like "fixed the alert email bug in Cornerpost Watch,
   about 2 hours" into saved records, and answers questions about them, such as "how many hours have I logged on
   Herd Planner today?" Every lesson is scored on a test set,
   so progress is measured, not assumed.</p>
   <div class="links">
-    <a class="btn primary" href="#lessons">Read the lessons</a>
+    <a class="btn primary" href="/scott/agentic-engineering-worklog/lessons/">Read the lessons</a>
     <a class="btn" href="#what-is">What is agentic engineering?</a>
     <a class="btn" href="#stages">From code to loops</a>
     <a class="btn" href="#findings">What I found</a>
@@ -256,17 +261,17 @@ recorded results rather than a live demo.</p>
 
 <h2 id="presentation">The story, as a presentation</h2>
 <div class="deck">
-  <a class="deck-thumb" href="presentation/agentic-engineering-worklog-story.html"><img src="presentation/cover.png" alt="Cover slide: Can I build an AI agent from scratch, and prove it works?"><span>15 slides</span></a>
+  <a class="deck-thumb" href="/scott/agentic-engineering-worklog/presentation/agentic-engineering-worklog-story.html"><img src="/scott/agentic-engineering-worklog/presentation/cover.png" alt="Cover slide: Can I build an AI agent from scratch, and prove it works?"><span>15 slides</span></a>
   <div>
     <p class="note" style="margin-top:0">The whole project told as a 15-slide story, with speaker notes: the question, each lesson's
     finding, the control test that showed what a perfect score really measured, the program I use every day, what I learned and
     what's next. The same numbers as the notebooks.</p>
-    <a class="btn primary" href="presentation/agentic-engineering-worklog-story.html" target="_blank" rel="noopener">View the presentation</a>
+    <a class="btn primary" href="/scott/agentic-engineering-worklog/presentation/agentic-engineering-worklog-story.html" target="_blank" rel="noopener">View the presentation</a>
     <div class="dls">
-<a class="dl" href="presentation/agentic-engineering-worklog-story.pdf" download><span class="ext">PDF</span><span><b>PDF</b><small>For reading or printing · 3.9&nbsp;MB</small></span></a>
-<a class="dl" href="presentation/agentic-engineering-worklog-story.pptx" download><span class="ext">PPTX</span><span><b>PowerPoint</b><small>Editable, with speaker notes · 0.4&nbsp;MB</small></span></a>
-<a class="dl" href="presentation/agentic-engineering-worklog-story.html" download><span class="ext">HTML</span><span><b>Web page</b><small>One file, works offline · 1.3&nbsp;MB</small></span></a>
-<a class="dl" href="presentation/agentic-engineering-worklog-story-slides.zip" download><span class="ext">ZIP</span><span><b>Slide images</b><small>Every slide as a PNG, zipped · 2.7&nbsp;MB</small></span></a>
+<a class="dl" href="/scott/agentic-engineering-worklog/presentation/agentic-engineering-worklog-story.pdf" download><span class="ext">PDF</span><span><b>PDF</b><small>For reading or printing · 3.9&nbsp;MB</small></span></a>
+<a class="dl" href="/scott/agentic-engineering-worklog/presentation/agentic-engineering-worklog-story.pptx" download><span class="ext">PPTX</span><span><b>PowerPoint</b><small>Editable, with speaker notes · 0.4&nbsp;MB</small></span></a>
+<a class="dl" href="/scott/agentic-engineering-worklog/presentation/agentic-engineering-worklog-story.html" download><span class="ext">HTML</span><span><b>Web page</b><small>One file, works offline · 1.3&nbsp;MB</small></span></a>
+<a class="dl" href="/scott/agentic-engineering-worklog/presentation/agentic-engineering-worklog-story-slides.zip" download><span class="ext">ZIP</span><span><b>Slide images</b><small>Every slide as a PNG, zipped · 2.7&nbsp;MB</small></span></a>
     </div>
   </div>
 </div>
@@ -274,27 +279,29 @@ recorded results rather than a live demo.</p>
 <h2 id="lessons">The lessons</h2>
 <p class="note">Each lesson is a notebook: code, then its real output, then a plain-language explanation of what we
 were looking for, how the code works line by line, how to read the result, and what it means. Each ends with a list of
-the terms it uses.</p>
+the terms it uses. The <a href="/scott/agentic-engineering-worklog/lessons/">lessons index</a> lists them all with
+what the agent learned in each and how it scored, and the <a href="/scott/agentic-engineering-worklog/milestones/">milestones page</a>
+shows the whole plan.</p>
 <ul class="lessons">
-  <li><div class="top"><span class="num">1</span><a class="t" href="lessons/lesson-01.html">One model call</a><span class="st done">Done</span></div>
+  <li><div class="top"><span class="num">1</span><a class="t" href="/scott/agentic-engineering-worklog/lessons/lesson-01.html">One model call</a><span class="st done">Done</span></div>
   <span class="blurb">Send a message from Python, get text back, and measure speed and memory use. Shows that the model
   keeps nothing between calls.</span></li>
-  <li><div class="top"><span class="num">2</span><a class="t" href="lessons/lesson-02.html">One tool</a><span class="st done">Done</span></div>
+  <li><div class="top"><span class="num">2</span><a class="t" href="/scott/agentic-engineering-worklog/lessons/lesson-02.html">One tool</a><span class="st done">Done</span></div>
   <span class="blurb">Write a Python function, describe it to the model, and let the model ask for it. Scored 6 of 6 on
   the test set.</span></li>
-  <li><div class="top"><span class="num">3</span><a class="t" href="lessons/lesson-03.html">The loop</a><span class="st done">Done</span></div>
+  <li><div class="top"><span class="num">3</span><a class="t" href="/scott/agentic-engineering-worklog/lessons/lesson-03.html">The loop</a><span class="st done">Done</span></div>
   <span class="blurb">Add a search tool and let the model keep calling tools until the job is done. This is the point
   where it becomes an agent. Scored 6 of 6 on tools, answers and saved entries.</span></li>
-  <li><div class="top"><span class="num">4</span><a class="t" href="lessons/lesson-04.html">Memory</a><span class="st done">Done</span></div>
+  <li><div class="top"><span class="num">4</span><a class="t" href="/scott/agentic-engineering-worklog/lessons/lesson-04.html">Memory</a><span class="st done">Done</span></div>
   <span class="blurb">Keep the conversation between requests, and add a tool for correcting the last entry. Scored
   6 of 6, and showed that the log file often does the job memory was expected to do.</span></li>
-  <li><div class="top"><span class="num">5</span><a class="t" href="lessons/lesson-05.html">A real job</a><span class="st done">Done</span></div>
+  <li><div class="top"><span class="num">5</span><a class="t" href="/scott/agentic-engineering-worklog/lessons/lesson-05.html">A real job</a><span class="st done">Done</span></div>
         <span class="blurb">Move the agent into a Python package and run it as a program from the terminal, logging to my
         real work log. Tests ran with memory on and off: 6 of 6 with it, 2 of 6 without.</span></li>
-  <li><div class="top"><span class="num">6</span><a class="t" href="lessons/lesson-06.html">Ask, don't guess</a><span class="st done">Done</span></div>
+  <li><div class="top"><span class="num">6</span><a class="t" href="/scott/agentic-engineering-worklog/lessons/lesson-06.html">Ask, don't guess</a><span class="st done">Done</span></div>
         <span class="blurb">Context engineering: exactly what the model sees. An instruction to ask instead of guessing was
         ignored (0 questions in 27 runs); a check in code fixed it: 9 of 9 and no wrong saves.</span></li>
-  <li><div class="top"><span class="num">7</span><a class="t" href="lessons/lesson-07.html">Guardrails, approval and security</a><span class="st done">Done</span></div>
+  <li><div class="top"><span class="num">7</span><a class="t" href="/scott/agentic-engineering-worklog/lessons/lesson-07.html">Guardrails, approval and security</a><span class="st done">Done</span></div>
         <span class="blurb">Checks in code on projects and hours, my "yes" before any change, and a prompt-injection test.
         Harmful results fell from 4 of 8 with no checks to 0 with all of them.</span></li>
   <li><div class="top"><span class="num">8</span><span class="t">Evals and traces</span><span class="st next">Next</span></div>
@@ -322,7 +329,7 @@ closes the loop, and Part 4 puts it to real use. After that, the same pattern go
 answering questions about land changes for Cornerpost Watch.</p>
 
 <footer>
-  <a href="/scott/">Scott Schirkofsky</a> · Page updated November 23, 2026
+  <a href="/scott/">Scott Schirkofsky</a> · Page updated December 20, 2026
 </footer>
 
 </div>

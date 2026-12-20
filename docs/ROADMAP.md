@@ -137,6 +137,7 @@ Lessons 1 to 10 are engineering *an* agent. Part 4 is engineering *with* agents,
   - a new "From writing code to loops" section with the five stages and where each lesson sits (added now)
   - the lesson list grouped into Parts 1 to 4
   - the case studies linked
+  - a milestone line under the title, a milestones page, and a lessons index, all built from `docs/Site-Milestones.md` (added December 20, 2026)
 - **The presentation:** a slide for the five stages (added now). After Part 3, two or three slides for the new findings, still within 15 slides by merging, then a fresh export.
 - **The status:** stays "In progress" until Part 4 is done.
 

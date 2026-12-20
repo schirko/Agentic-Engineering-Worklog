@@ -44,7 +44,7 @@ table {{ border-collapse: collapse; }} td, th {{ border: 1px solid #e2e0d8; padd
     Portfolio
   </a>
   <span class="sx-crumb">{html.escape(crumb)}</span>
-  <span class="sx-links"><a href="/scott/agentic-engineering-worklog/">Project page</a><a href="/scott/agentic-engineering-worklog/#lessons">Lessons</a></span>
+  <span class="sx-links"><a href="/scott/agentic-engineering-worklog/">Overview</a><a href="/scott/agentic-engineering-worklog/lessons/">Lessons</a><a href="/scott/agentic-engineering-worklog/milestones/">Milestones</a></span>
 </div>
 <div class="wrap">
 <p class="note">This is the notebook exactly as it ran on my PC, with the real model output saved in it, followed by a plain-language explanation of each step. Model: qwen3:8b through Ollama, on two GTX 1060 6 GB cards.</p>

@@ -8,7 +8,7 @@ The portfolio lives in the Schirko repo at `B:\Development\Python\Schirko\scott\
 
 This project writes **only** these paths:
 
-- `scott/agentic-engineering-worklog/` (the project page and the exported lessons)
+- `scott/agentic-engineering-worklog/` (the project page, the exported lessons, the lessons index and the milestones page)
 - `scott/images/screenshots/agentic-engineering-worklog.png` (the card picture)
 
 **Never write `scott/index.html` or `scott/styles.css`.** The portfolio project ("Resume Review") owns them. If the card needs changing, write the new card text and give it to Scott to pass on to that session.
@@ -83,7 +83,8 @@ Before writing explanations, the saved notebook is checked: every code cell must
 6. Refresh the card picture: screenshot the top of the project page at a 1440 × 810 browser size (16:9), and resize it to **1200 × 675** pixels, the size of the existing file.
 7. Commit the notebook and README in this repo, and the `scott/agentic-engineering-worklog` folder and the screenshot in the Schirko repo. Then redeploy in Coolify.
 8. If the card text should change, give Scott the new text for the portfolio session.
-9. Copy the project page and card picture into `portfolio/` in this repo, and update `docs/DISASTER_RECOVERY.md` (the lesson table in step 8, and known-good results).
+9. Update `docs/Site-Milestones.md` (the milestone's status and done date, the "Current Status" block), then run `python tools/build_site_pages.py`. It rebuilds the milestones page and the lessons index, and the milestone line under the project page's title. When a lesson is done, also check its one-line description in the `LESSONS` list at the top of that script.
+10. Copy the project page and card picture into `portfolio/` in this repo, and update `docs/DISASTER_RECOVERY.md` (the lesson table in step 8, and known-good results).
 
 ## How each lesson is explained
 
@@ -316,6 +317,17 @@ Scott ran lesson 6 as first built (ask rule only). Results, from the saved noteb
    7. Scott's own grades of the 10 answers, typed in with `input()`, compared with both
 3. **Scott must download the grader once:** `ollama pull llama3.1:8b`.
 4. **Tested against a rough stand-in model** written to handle all 40 cases. Everything ran: the stand-in scored 39 of 40, and its one failure (hours lost after answering a question) was correctly reported and explained from the trace. When input isn't possible, Step 7 says so instead of crashing. None of these numbers is published.
+
+### Milestones page and lessons index (December 20, 2026)
+
+**Why:** the portfolio project asked every featured project to show employers its written plan and to make its step-by-step work easy to find. Its two requests: a milestone line under the page title that links to a milestones page, and an index of the lessons, which the portfolio card's Lessons button points to.
+
+1. **Wrote the plan down as `docs/Site-Milestones.md`**, in the shared format IntelliDec Desk reads: a "Current Status" block, then a table of 14 milestones (the 10 lessons, the presentation, the two scenarios and the presentation update). The order comes from `docs/ROADMAP.md`.
+2. **Done dates came from the Git history,** not from memory: each milestone's date is the day its work was committed. Lesson 4 shows November 19, the day it was first committed with the folder move. No target dates are set, because the order is fixed but the dates aren't.
+3. **Wrote `tools/build_site_pages.py`.** It reads the milestone file and writes `milestones/index.html` and `lessons/index.html`, and refreshes the line between the `<!-- milestone-line -->` markers on the project page. It copies the pattern Model Loop Lab uses, so the line can't drift from the plan. It needs only standard-library Python. Lesson statuses on the index come from the milestone file; each lesson's one-line description (what the agent learned, and its score) is in the script, with every number taken from the published lesson pages.
+4. **The project page:** the milestone line under the title, "Lessons" and "Milestones" in the back bar, "Read the lessons" pointing at the index, and a sentence in the lessons section linking both pages. Its remaining relative links (the presentation files and the lesson pages) were made absolute, as the portfolio rules require.
+5. **Re-exported lessons 1 to 7** so their back bars link to the lessons index and the milestones page (`tools/export_lesson.py` was updated). A comparison with the published pages showed nothing else changed, except that lessons 1 to 5 now get the no-wrap output style lessons 6 and 7 already had, a re-export that was waiting for the next time those pages were touched.
+6. **Checked:** every page has the noindex tag, the back bar and its stylesheet, and only absolute or outside links; no internal link is broken; the pages were rendered and looked at in light and dark mode and at phone width (the milestone table was tightened for phones after the first look). The card picture was retaken because the top of the page changed.
 
 ### Disaster recovery documents (November 28, 2026)
 

@@ -87,7 +87,7 @@ It uses its own test log, never the real one, and saves a trace of every step in
 ## Layout
 
 - `worklog/`: the agent as a package: `config.py` (settings), `tools.py` (save, search and correct), `agent.py` (the loop, memory, checks and tracing), `__main__.py` (the terminal program), `evals.py` (the test suite) and `judge.py` (the grader model)
-- `tools/`: helper scripts for exporting lesson pages, the card picture and testing with a stand-in model (see `tools/README.md`)
+- `tools/`: helper scripts for exporting lesson pages, building the milestones page and lessons index, the card picture and testing with a stand-in model (see `tools/README.md`)
 - `portfolio/`: a copy of the project's portfolio page and card picture, for recovery
 - `presentation/deck-source/`: a copy of the presentation deck's source files, for recovery
 - `requirements.txt`, `requirements-lock.txt`: the Python packages, with exact versions
@@ -95,6 +95,7 @@ It uses its own test log, never the real one, and saves a trace of every step in
 - `docs/DEVELOPMENT.md`: how the project is built, tested and published, including which portfolio files it may write, and a step-by-step build record for every lesson
 - `docs/DISASTER_RECOVERY.md`: how to rebuild the whole project from scratch, kept current with every change
 - `docs/AGENTIC_ENGINEERING_MAP.md`: every part of agentic engineering, and where this project covers it
+- `docs/Site-Milestones.md`: the plan as a list of milestones, with each one's status and done date. The portfolio's milestones page and lessons index are built from it
 - `docs/ROADMAP.md`: how the project grows to cover the rest, including real-life use
 - `docs/PRESENTATION_PLAN.md`: the plan for the project's presentation, and the final slide list as built
 - `presentation/`: `charts.py`, which draws the presentation's chart and cover picture from saved lesson numbers, and the two pictures

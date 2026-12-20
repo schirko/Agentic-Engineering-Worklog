@@ -25,6 +25,7 @@ How to rebuild the Agentic Engineering Worklog, and everything it produces, on a
 | Test logs and traces | `data/demo_log_*.jsonl`, `data/eval_log.jsonl`, `data/traces/` | No | Re-created automatically when the notebooks or the suite run. Old traces only come back from the backup |
 | PyCharm settings | `.idea/` | No | Recreated by opening the folder in PyCharm (step 7) |
 | Build helpers | `tools/` | Yes | Clone the repo |
+| The milestone plan | `docs/Site-Milestones.md` | Yes | Clone the repo. The portfolio's milestones page, lessons index and milestone line are built from it (step 8) |
 | Portfolio pages | Schirko repo, `scott/agentic-engineering-worklog/` | In the Schirko repo; a copy of the project page is kept here in `portfolio/` | Step 8 |
 | Card picture | Schirko repo, `scott/images/screenshots/agentic-engineering-worklog.png` | In the Schirko repo; a copy is kept here in `portfolio/` | Step 8 |
 | Presentation exports (PDF, PowerPoint, web page, slide images, cover) | `presentation/` | Yes | Clone the repo |
@@ -136,6 +137,7 @@ The pages are static files copied into the portfolio repo. To recreate them in `
    Repeat for each lesson, with the page name and title from the table.
 
 2. **The project page:** copy `portfolio\index.html` to `scott\agentic-engineering-worklog\index.html`.
+2a. **The milestones page and lessons index:** run `python tools\build_site_pages.py`. It writes `milestones\index.html` and `lessons\index.html` from `docs\Site-Milestones.md`, and refreshes the milestone line on the project page. Run it after step 2, so the copied page gets the current line.
 3. **The presentation:** copy these from `presentation\` to `scott\agentic-engineering-worklog\presentation\`:
    - `agentic-engineering-worklog-story.html`
    - `agentic-engineering-worklog-story.pdf`
@@ -188,7 +190,7 @@ Rerunning lessons 1 to 5 today uses the current package, which now has the check
 | Grader model | `llama3.1:8b` (about 4.9 GB download) |
 | Ollama program | *To record:* run `ollama --version` |
 | Model IDs | *To record:* run `ollama list` and copy the ID column for both models |
-| Portfolio card text | "An AI agent built from scratch in Python, with no framework, on a free model running on my own PC. Five lessons take it from one model call to a tested program I use every day to log my work. A control test, with memory on and off, showed exactly what memory adds: 6 of 6 passed with it, 2 of 6 without." |
+| Portfolio card text | Sent December 20, 2026: "An AI agent built from scratch in Python, with no framework, on a free model running on my own PC. Seven lessons take it from one model call to a tested program with guardrails, each scored on a test set. The clearest result: an instruction to ask instead of guessing was ignored in all 27 runs, and a dozen lines of code fixed it." Status: In progress. Tools: Python, Ollama, Local LLMs, Jupyter |
 
 ## Keeping it current
 
@@ -208,4 +210,5 @@ Update this document in the same commit whenever any of these change:
 
 | Date | Change |
 |---|---|
+| December 20, 2026 | Added `docs/Site-Milestones.md` and `tools/build_site_pages.py`, which build the milestones page, the lessons index and the milestone line (step 8, part 2a). Lesson pages 1 to 7 re-exported with the new back bar. |
 | November 28, 2026 | Written. Added `requirements.txt`, `requirements-lock.txt`, `tools/` (export, card screenshot, stand-in models), `presentation/deck-source/` and the `portfolio/` copy of the project page and card picture. |
