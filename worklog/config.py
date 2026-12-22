@@ -49,3 +49,8 @@ MAX_HOURS = 24
 
 # Ask the person before changing a saved entry (lesson 7). The terminal program asks "yes/no".
 REQUIRE_APPROVAL = True
+
+# The second model that grades answers in the evals (lesson 8). It's from a different family
+# than MODEL on purpose, so it doesn't share the same habits. Download it first:
+#   ollama pull llama3.1:8b
+JUDGE_MODEL = "llama3.1:8b"

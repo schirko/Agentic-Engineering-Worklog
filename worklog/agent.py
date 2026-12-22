@@ -1,5 +1,6 @@
 """The agent: the loop (lesson 3) and the conversation memory (lesson 4)."""
 
+import time
 from datetime import date
 
 import ollama
@@ -113,7 +114,7 @@ class Conversation:
     """
 
     def __init__(self, max_turns=None, verbose=False, ask_when_unclear=None, require_named_project=None,
-                 guardrails=None, require_approval=None, approver=None):
+                 guardrails=None, require_approval=None, approver=None, trace=None):
         self.max_turns = config.MAX_TURNS if max_turns is None else max_turns
         self.require_named_project = (
             config.REQUIRE_NAMED_PROJECT if require_named_project is None else require_named_project
@@ -124,6 +125,7 @@ class Conversation:
         self.blocked_calls = 0      # tool calls refused by any check in code
         self.approvals_asked = 0    # times the person was asked to approve a change
         self.refusals = []          # (tool name, reason) for every refused call
+        self.trace = trace          # a list to record every step in (lesson 8), or None
         self.verbose = verbose
         self.system_prompt = build_system_prompt(ask_when_unclear=ask_when_unclear)
         self.turns = []
@@ -169,11 +171,18 @@ class Conversation:
         """Handle one message. Returns the reply and a list of (tool name, arguments) used."""
         turn = [{"role": "user", "content": user_text}]
         calls_made = []
+        self.record("user", text=user_text)
         reply = f"Stopped after {config.MAX_STEPS} steps without a final answer."
 
         for step in range(1, config.MAX_STEPS + 1):
             messages = [{"role": "system", "content": self.system_prompt}] + self.recent_messages() + turn
+            started = time.perf_counter()
             response = call_model(messages)
+            seconds = time.perf_counter() - started
+            self.record("model_call", step=step, seconds=round(seconds, 2),
+                        tokens_in=getattr(response, "prompt_eval_count", None),
+                        tokens_out=getattr(response, "eval_count", None),
+                        tool_requests=[c.function.name for c in (response.message.tool_calls or [])])
             if step == 1:
                 self.prompt_tokens.append(response.prompt_eval_count)
             tool_calls = response.message.tool_calls or []
@@ -193,10 +202,18 @@ class Conversation:
                 if self.guardrails and not refusal and name == "search_entries":
                     result = DATA_NOTE + result
                 calls_made.append((name, arguments))
+                self.record("tool", step=step, name=name, arguments=arguments, refused=bool(refusal),
+                            result=result[:300])
                 if self.verbose:
                     print(f"  [step {step}] {name}({arguments}) -> {result.splitlines()[0]}")
                 turn.append({"role": "tool", "tool_name": name, "content": result})
 
         turn.append({"role": "assistant", "content": reply})
         self.turns.append(turn)
+        self.record("reply", text=reply)
         return reply, calls_made
+
+    def record(self, event, **details):
+        """Add one step to the trace, if this conversation keeps one (lesson 8)."""
+        if self.trace is not None:
+            self.trace.append({"event": event, **details})
