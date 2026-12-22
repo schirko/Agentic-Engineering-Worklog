@@ -8,6 +8,7 @@ Helper scripts used to build and publish the project. None of them is needed to 
 | `build_site_pages.py` | Builds the milestones page and the lessons index from `docs/Site-Milestones.md`, and refreshes the milestone line on the project page | `python tools/build_site_pages.py` (writes to the portfolio folder; pass another folder as the first argument to test) |
 | `card_screenshot.py` | Makes the 1200 x 675 card picture from the project page | See the top of the file. Needs `pip install -r tools/requirements-tools.txt` and `playwright install chromium` |
 | `standin/` | Stand-in models that imitate `ollama.chat` with fixed rules, used to check that a notebook or the test suite *runs* before the real model is used | See below |
+| `case_study_chart.py` | Draws the results chart in `docs/Case-Study.md` (test cases passed with and without each lesson's fix) from saved lesson numbers | `python tools/case_study_chart.py` (needs matplotlib) |
 | `../presentation/charts.py` | Draws the presentation's token chart and cover picture from saved lesson numbers | `python presentation/charts.py` (needs matplotlib) |
 
 ## The stand-in models

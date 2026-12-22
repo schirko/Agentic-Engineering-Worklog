@@ -92,6 +92,7 @@ It uses its own test log, never the real one, and saves a trace of every step in
 - `presentation/deck-source/`: a copy of the presentation deck's source files, for recovery
 - `requirements.txt`, `requirements-lock.txt`: the Python packages, with exact versions
 - `notebooks/`: one notebook per lesson, saved with its real output. Each step explains what we're looking for, the code line by line, how to read the result and what it means, and each lesson ends with a list of the terms it uses
+- `docs/Beginning-End-Development-Guide.md`: **start here for the documents**: the overview, tech stack, decisions and change log, with a link to every other document (the IntelliDec Project Documents Standard set: Project Brief, task list, Security, Fallback, Training and Learning guides, Case Study)
 - `docs/DEVELOPMENT.md`: how the project is built, tested and published, including which portfolio files it may write, and a step-by-step build record for every lesson
 - `docs/DISASTER_RECOVERY.md`: how to rebuild the whole project from scratch, kept current with every change
 - `docs/AGENTIC_ENGINEERING_MAP.md`: every part of agentic engineering, and where this project covers it

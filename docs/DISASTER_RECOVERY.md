@@ -18,7 +18,8 @@ How to rebuild the Agentic Engineering Worklog, and everything it produces, on a
 |---|---|---|---|
 | The agent (`worklog` package) | `worklog/` | Yes | Clone the repo |
 | Lesson notebooks, with their saved results | `notebooks/` | Yes | Clone the repo. The saved outputs are the record of each run; they're not re-created by rerunning |
-| Documentation | `README.md`, `docs/` | Yes | Clone the repo |
+| Documentation | `README.md`, `docs/` (the IntelliDec standard set and the project's own documents; the list is in `docs/Beginning-End-Development-Guide.md`, Overview) | Yes | Clone the repo |
+| Document pictures | `docs/images/` | Yes | Clone the repo; the results chart is redrawn by `tools/case_study_chart.py` |
 | Python packages | `.venv/` | No | Rebuilt from `requirements-lock.txt` (step 3) |
 | Local models | Ollama's model store | No | Downloaded again with `ollama pull` (step 4) |
 | Real work log | `data/work_log.jsonl` | **No** (personal) | **Restore from the local backup** (step 5) |
@@ -37,7 +38,7 @@ How to rebuild the Agentic Engineering Worklog, and everything it produces, on a
 ### Hardware
 
 - **A PC running Windows**, with about **15 GB of free disk space**: about 5.2 GB for `qwen3:8b`, 4.9 GB for `llama3.1:8b`, and room for Python packages.
-- **An NVIDIA graphics card with about 12 GB of video memory in total** for good speed. The project was built on **two GTX 1060 6 GB cards**, where `qwen3:8b` used 5.9 GB and wrote about 17.5 tokens per second (lesson 1). A single **RTX 3060 12 GB** works as well or better. Without a suitable card, Ollama falls back to the main processor, which works but is several times slower.
+- **An NVIDIA graphics card with about 12 GB of video memory in total** for good speed. The project was built on **two GTX 1060 6 GB cards**, where `qwen3:8b` used 5.9 GB and wrote about 17.5 tokens per second (lesson 1). A single **RTX 3060 12 GB** works as well or better; the PC has one now (December 2026), so runs from lesson 8 on are faster and their speeds aren't comparable with lessons 1 to 7. Without a suitable card, Ollama falls back to the main processor, which works but is several times slower.
 
 ### Software
 
@@ -192,6 +193,29 @@ Rerunning lessons 1 to 5 today uses the current package, which now has the check
 | Model IDs | *To record:* run `ollama list` and copy the ID column for both models |
 | Portfolio card text | Sent December 20, 2026: "An AI agent built from scratch in Python, with no framework, on a free model running on my own PC. Seven lessons take it from one model call to a tested program with guardrails, each scored on a test set. The clearest result: an instruction to ask instead of guessing was ignored in all 27 runs, and a dozen lines of code fixed it." Status: In progress. Tools: Python, Ollama, Local LLMs, Jupyter |
 
+## Emergency plan
+
+This project has nothing online of its own, so "emergencies" are about losing something:
+
+| What happened | What to do |
+|---|---|
+| The PC is lost or the drive fails | Rebuild from the Fallback Guide and steps 1 to 7 above; the work log comes back from the local backup (step 5) |
+| The GitHub repository is lost or damaged | The PC's project folder is a full copy, with its history; push it to a new repository. If the PC is lost too, the local backup holds the folder |
+| A model is withdrawn from the Ollama library | Look for the same model under its full tag (see "Recorded versions"); otherwise choose a replacement, change `MODEL` or `JUDGE_MODEL` in `worklog/config.py`, rerun the eval suite, and say in the lessons that later runs use a different model |
+| An update changes how the agent behaves | Go back to the pinned versions in `requirements-lock.txt` and the recorded Ollama version, then rerun the eval suite and compare with "Known-good results" |
+| The portfolio page is down or wrong | The portfolio project owns the site: tell it. This project can rebuild its own folder from step 8 |
+| Something private is committed | See Security.md, "Incident plan" |
+
+**Who to contact:** there's no host, registrar or paid service. GitHub support for the repository; the portfolio project for the public page.
+
+## Restore tests
+
+| Date | What was restored | Result |
+|---|---|---|
+| — | Not yet run. The first test is task E22 in Enhancements-and-Bugs.md: clone into a clean folder, rebuild the environment, run the checks, rebuild the pages into a test folder and compare | — |
+
+Aim for one test a quarter, as the Project Documents Standard asks, and after any hardware change.
+
 ## Keeping it current
 
 Update this document in the same commit whenever any of these change:
@@ -204,11 +228,12 @@ Update this document in the same commit whenever any of these change:
 - a helper script is added to `tools/`
 - the hardware changes in a way that affects speed, such as the planned move to an RTX 3060
 
-**Twice a year, or after a hardware change,** do a test recovery: clone the repo into a new folder and follow steps 2 to 6. The project folder can be anywhere, so this doesn't disturb the working copy. Record the date in the change log.
+**Each quarter, or after a hardware change,** do a test recovery: clone the repo into a new folder and follow steps 2 to 6. The project folder can be anywhere, so this doesn't disturb the working copy. Record the date in "Restore tests" and the change log.
 
 ## Change log
 
 | Date | Change |
 |---|---|
+| December 21, 2026 | Added the Emergency plan and Restore tests sections (Project Documents Standard 11, section 3.7); restore tests moved from twice a year to each quarter; noted the RTX 3060. The new Fallback Guide points to steps 1 to 7 here rather than copying them. |
 | December 20, 2026 | Added `docs/Site-Milestones.md` and `tools/build_site_pages.py`, which build the milestones page, the lessons index and the milestone line (step 8, part 2a). Lesson pages 1 to 7 re-exported with the new back bar. |
 | November 28, 2026 | Written. Added `requirements.txt`, `requirements-lock.txt`, `tools/` (export, card screenshot, stand-in models), `presentation/deck-source/` and the `portfolio/` copy of the project page and card picture. |

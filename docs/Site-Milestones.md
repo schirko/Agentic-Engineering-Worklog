@@ -3,8 +3,10 @@
 ## Current Status
 
 - **Status:** In Progress
-- **Updated:** 2026-12-20
+- **Updated:** 2026-12-22
 - **Summary:** Lessons 1 to 7 and the presentation are published; lesson 8 (evals and traces) is built and waiting for its full run with the grader model.
+- **Docs standard:** 11 (partial, see E20)
+- **Security checklist:** 3
 
 | # | Milestone | Status | Target date | Done date |
 |---|---|---|---|---|

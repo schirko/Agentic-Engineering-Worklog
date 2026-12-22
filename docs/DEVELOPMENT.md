@@ -318,6 +318,40 @@ Scott ran lesson 6 as first built (ask rule only). Results, from the saved noteb
 3. **Scott must download the grader once:** `ollama pull llama3.1:8b`.
 4. **Tested against a rough stand-in model** written to handle all 40 cases. Everything ran: the stand-in scored 39 of 40, and its one failure (hours lost after answering a question) was correctly reported and explained from the trace. When input isn't possible, Step 7 says so instead of crashing. None of these numbers is published.
 
+### Security checklist version 3 (December 22, 2026)
+
+**Why:** IntelliDec Desk raised its security checklist to version 3, bringing the AI items up to the OWASP Top 10 for LLM Applications 2026 and the OWASP Top 10 for Agentic Applications 2026. For an agent project, this is the section that matters most.
+
+1. **Read version 3 and its template from disk** (`B:\Development\Python\IntelliDec-Desk\docs\`).
+2. **Kept everything else in Security.md as it was** (threat model, controls, secrets, privacy, incident plan, before-push check) and brought the checklist section to version 3: the new heading and notes, S44's new name, and the five new rows S49 to S53.
+3. **Re-read S41, S42 and S44** against their stronger wording, by reading the code they name:
+   - S41 stays Done: the only outside text is the person's messages and the agent's own stored entries, which come back marked as data.
+   - S42 stays Done: the replies are only printed, never run.
+   - S44 is now Partly: the loop is capped at six steps, but one model call has no maximum reply length and no time-out (E31). It's left until after lesson 8's full run, so that run isn't changed.
+4. **The new rows:**
+   - S49 is Partly: changes wait for a yes, but the terminal program keeps no action log in everyday use (E32).
+   - S50 is Partly: the packages are pinned, but the models are named by tag, not their exact IDs (E14).
+   - S51 doesn't apply: there's no training or retrieval data.
+   - S52 is Done: the prompts and tool descriptions hold nothing private, and the rules are enforced in code.
+   - S53 is Not yet: whether Ollama and the notebook server listen on this PC only has to be checked on the PC (E30).
+5. **Totals:** 9 Done, 6 Partly, 3 Not yet, 33 Doesn't apply, 2 Shared, out of 53. `Security checklist: 3` recorded in Site-Milestones.md.
+
+### Adopting the IntelliDec Project Documents Standard (December 21, 2026)
+
+**Why:** IntelliDec Desk compared the documents with its Project Documents Standard (version 11) and found eight missing. This is a *project* (learning and portfolio, no brand), so it keeps the lighter set.
+
+1. **Read the standard, the case-study template and the security template from disk** (`B:\Development\Python\IntelliDec-Desk\docs\`), as the standard asks, never from a copy.
+2. **Wrote the missing documents:** `Project-Brief.md`, `Beginning-End-Development-Guide.md`, `Enhancements-and-Bugs.md`, `Security.md`, `Fallback-Guide.md`, `Training-Guide.md`, `Learning-Guide.md` and `Case-Study.md`. Each was filled from what the project already records: the lesson pages for every number, the Git history for dates, the code for every setting and message quoted.
+3. **Kept the existing files under their names** (the standard's rule 4): this file stays the step-by-step record, and the new Development Guide's Steps section links here. DISASTER_RECOVERY.md got the standard's two new sections, *Emergency plan* and *Restore tests*. The Fallback Guide points to its rebuild steps instead of copying them, so the commands live in one place.
+4. **The task list starts at E1.** E1 to E10 record finished work (the milestones done, the disaster recovery documents, the milestones page); open items start at E11, including every pending task from earlier sessions.
+5. **Two things found while writing:**
+   - The lesson 8 code (`worklog/evals.py`, `worklog/judge.py`, the tracing in `worklog/agent.py`, `JUDGE_MODEL`) and its notebook had never been committed. They had existed only on the PC since November 23 (E12).
+   - Every commit shows the owner's personal email address as its author, which is public on GitHub (E29).
+6. **A chart for the case study,** drawn by the new `tools/case_study_chart.py` from the saved lesson numbers: each lesson's test cases passed without and with its fix.
+7. **Recorded the versions** in Site-Milestones.md: `Docs standard: 11 (partial, see E20)` and `Security checklist: 2`. "Partial" because rule 13 (people by role, not name) is applied in the new documents but not yet in the older ones. The `Instructions:` line is left out: this Claude project's instructions box doesn't have version 12 yet (E24).
+8. **Feedback for the Desk** as three "Desk:" items (E25 to E27).
+9. **Checked:** every number in the new documents against the published lesson pages, every quoted message and setting against the code, every link between the documents, and the chart by looking at it.
+
 ### Milestones page and lessons index (December 20, 2026)
 
 **Why:** the portfolio project asked every featured project to show employers its written plan and to make its step-by-step work easy to find. Its two requests: a milestone line under the page title that links to a milestones page, and an index of the lessons, which the portfolio card's Lessons button points to.
