@@ -45,7 +45,7 @@ None. The project uses no API keys, passwords or tokens: the models run locally 
 
 ## Privacy and legal
 
-No users and no personal data are collected. The only personal data is the owner's own work log, kept on the PC in `data/` and never committed. The public page is a static page on the portfolio site; that site's privacy, analytics and accessibility belong to the portfolio project. Found 2026-12-21: commits in the public repository show the owner's personal email address as the author; future commits will use GitHub's private noreply address (E29).
+No users and no personal data are collected. The only personal data is the owner's own work log, kept on the PC in `data/` and never committed. The public page is a static page on the portfolio site; that site's privacy, analytics and accessibility belong to the portfolio project. Found 2026-12-21: commits in the public repository showed the owner's personal email address as the author. Fixed 2026-12-22: commits from `7b0fe78` on use GitHub's private noreply address (E29, closed); older commits keep the old address, and the history isn't rewritten.
 
 ## Incident plan
 
@@ -139,7 +139,7 @@ This project has no site, server or accounts of its own, and its one public page
 
 | ID | Check | Applies to | Status | Evidence | Task |
 |---|---|---|---|---|---|
-| S38 | Personal data inventory and minimization | Accounts, Site | Partly | No users' data. The owner's personal email address appears as the author of every commit in the public repository | E29 |
+| S38 | Personal data inventory and minimization | Accounts, Site | Done | No users' data; the owner's own work log stays in `data/` and out of Git (see Privacy and legal). The owner's personal email address appeared as the author of commits up to `6a86e3d`; from `7b0fe78` (2026-12-22) commits use GitHub's private noreply address, checked in the repository's history that day. The older commits aren't rewritten | |
 | S39 | Deletion and export | Accounts | Doesn't apply | No user accounts | |
 | S40 | Policies match reality | Site | Doesn't apply | No site of its own | |
 
