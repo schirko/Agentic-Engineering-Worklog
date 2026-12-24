@@ -10,7 +10,7 @@ How to rebuild the Agentic Engineering Worklog, and everything it produces, on a
 
 **Covered here:** the PC setup, the code, the models, the notebooks, the data, the portfolio pages this project produces, and the presentation.
 
-**Not covered here:** the hosting accounts and services (OVHcloud, Coolify, Neon, GitHub). This project has **no server or site of its own**: its pages are static files that live inside the portfolio site (the Schirko repo at `B:\Development\Python\Schirko\scott\`), which the portfolio project deploys to the VPS. Setting up the VPS and deploying the portfolio belong to the portfolio project's own recovery documents. This guide stops at putting this project's files in the right place in that repo.
+**Not covered here:** the hosting accounts and services (OVHcloud, Coolify, Neon, GitHub). This project has **no server or site of its own**: its pages are static files that live inside the portfolio site (the Schirko repo at `B:\Development\Python\Schirko\scott\`), which the portfolio project deploys to the VPS. The shared parts (the VPS, the Coolify install, its firewall and backups, and the GitHub account) are recovered once for every project, in IntelliDec Desk's `B:\Development\Python\IntelliDec-Desk\docs\Shared-Infrastructure-Recovery.md`; deploying the portfolio belongs to the portfolio project's own recovery documents. This guide stops at putting this project's files in the right place in that repo.
 
 ## What makes up the project
 
@@ -234,6 +234,7 @@ Update this document in the same commit whenever any of these change:
 
 | Date | Change |
 |---|---|
+| December 23, 2026 | Scope now links to the shared `Shared-Infrastructure-Recovery.md` for the VPS, Coolify and the GitHub account (instructions version 15). |
 | December 21, 2026 | Added the Emergency plan and Restore tests sections (Project Documents Standard 11, section 3.7); restore tests moved from twice a year to each quarter; noted the RTX 3060. The new Fallback Guide points to steps 1 to 7 here rather than copying them. |
 | December 20, 2026 | Added `docs/Site-Milestones.md` and `tools/build_site_pages.py`, which build the milestones page, the lessons index and the milestone line (step 8, part 2a). Lesson pages 1 to 7 re-exported with the new back bar. |
 | November 28, 2026 | Written. Added `requirements.txt`, `requirements-lock.txt`, `tools/` (export, card screenshot, stand-in models), `presentation/deck-source/` and the `portfolio/` copy of the project page and card picture. |
